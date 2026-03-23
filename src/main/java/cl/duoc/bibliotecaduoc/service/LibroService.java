@@ -19,4 +19,38 @@ public class LibroService {
     public List<Libro> obtenerTodos() {
         return repositorio.findAll();
     }
+
+    public Libro obtenerLibroPorId(int id) {
+
+        if (id > 0) {
+            return repositorio.findById(id);
+        }
+
+        return null;
+
+    }
+
+    public Libro guardarLibro (Libro libro){
+        if (libro != null && !libro.getTitulo().isEmpty()) {
+            return repositorio.save(libro);
+        }
+
+        return null;
+    }
+
+    public Libro actualizarLibro (Libro libro){
+        if (libro != null && libro.getId() > 0) {
+            repositorio.update(libro);
+        }
+
+        return null;
+    }
+
+    public boolean borrarLibro (int id){
+        if (id > 0) {
+            return repositorio.delete(id);
+        }
+
+        return false;
+    }
 }
